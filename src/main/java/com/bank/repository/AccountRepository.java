@@ -10,6 +10,12 @@ public interface AccountRepository extends CrudRepository<Account, Long> {
 	
 	
 	public List<Account> findByCustomer_Id(Integer customerId);
+	
+	public Account findByAccountNumber(long accountNumber);
+	
+	boolean existsByAccountNumber(Long accountNumber);
+	
+	public void deleteByAccountNumber(long accountNumber);
 
 	
 }

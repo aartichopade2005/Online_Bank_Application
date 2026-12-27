@@ -20,6 +20,32 @@ public class Customer {
 	private String username;
 	private String password;
 	private String address;
+	private String aadharCardNo;
+	private String panCardNo;
+	private String image;
+	
+	
+	
+	
+	
+	public String getImage() {
+		return image;
+	}
+	public void setImage(String image) {
+		this.image = image;
+	}
+	public String getAadharCardNo() {
+		return aadharCardNo;
+	}
+	public void setAadharCardNo(String aadharCardNo) {
+		this.aadharCardNo = aadharCardNo;
+	}
+	public String getPanCardNo() {
+		return panCardNo;
+	}
+	public void setPanCardNo(String panCardNo) {
+		this.panCardNo = panCardNo;
+	}
 	public Integer getId() {
 		return id;
 	}

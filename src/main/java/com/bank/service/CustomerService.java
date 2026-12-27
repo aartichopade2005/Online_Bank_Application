@@ -10,4 +10,8 @@ public interface CustomerService {
 	public void saveData(Customer c);
 	
 	public Customer loginCheck(String username, String password);
+	
+	public Customer getByCustomerId(Integer customerId);
+	
+	public Customer upadteByCustomerId(Integer customerId, Customer cust);
 }
