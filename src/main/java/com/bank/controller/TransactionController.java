@@ -2,6 +2,7 @@ package com.bank.controller;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.bank.entity.TransactionHistory;
 import com.bank.service.TransactionService;
 
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/TransactionHistory")
 public class TransactionController {
@@ -24,19 +26,19 @@ public class TransactionController {
 	
 	//Deposit Money
 	
-	@PostMapping("/deposit/{accountId}/{amount}")
-	public String depositeMoney(@PathVariable Long accountId, @PathVariable double amount)
+	@PostMapping("/deposit/{accountNumber}/{amount}")
+	public String depositeMoney(@PathVariable Long accountNumber, @PathVariable double amount)
 	{
-		ts.depositAmount(accountId, amount);
+		ts.depositAmount(accountNumber, amount);
 		return "Money deposite Successfully....!!";
 	}
 	
 	//Withdraw Money
 	
-	@PostMapping("/withdrawal/{accountId}/{amount}")
-	public String withdrawalMoney(@PathVariable Long accountId, @PathVariable double amount)
+	@PostMapping("/withdrawal/{accountNumber}/{amount}")
+	public String withdrawalMoney(@PathVariable Long accountNumber, @PathVariable double amount)
 	{
-		ts.withdrawalAmount(accountId, amount);
+		ts.withdrawalAmount(accountNumber, amount);
 	
 		return "Withdrawal Money Successfully....!!";
 	}
@@ -49,6 +51,16 @@ public class TransactionController {
 		
 		return th;
 	}
+	
+	
+	//get perticular/one Customer transaction history by their accountNumber
+		@GetMapping("/accNo/{accountNumber}")
+		public List<TransactionHistory>  TransactionHistoryByAccNo(@PathVariable Long accountNumber )
+		{
+			List<TransactionHistory>  th = ts.getTransactionHistoryByAccNo(accountNumber);
+			
+			return th;
+		}
 	
 	
 	

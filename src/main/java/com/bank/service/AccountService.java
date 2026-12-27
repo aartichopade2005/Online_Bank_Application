@@ -13,6 +13,15 @@ public interface AccountService {
 	
 //	public List<Account> loginCheck(String username, String password);
 	
+	public List<Account> getAccountByCustomerId(Integer customerId);
+	
+	public Account getByAccNumber(long accountNumber);
+	
+	public Long generateAccountNumber();
+	
+	public void deleteByAccNo(long accountNumber);
+	
+//	public void updateByAccNo(long accountNumber, Account acc);
 	
 
 }

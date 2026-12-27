@@ -1,8 +1,11 @@
 package com.bank.service;
 
 import java.time.LocalDate;
+
+import com.bank.service.EmailService;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Random;
 
 import org.springframework.stereotype.Service;
 
@@ -13,38 +16,66 @@ import com.bank.repository.AccountRepository;
 import com.bank.repository.CustomerRepository;
 import com.bank.repository.TransactionRepository;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class AccountServiceImpl implements AccountService ,CustomerService ,TransactionService , AdminService{
 
 	AccountRepository ar;
 	CustomerRepository cr;
 	TransactionRepository tr;
+	EmailService emailService;
 	
-	public AccountServiceImpl(AccountRepository ar,CustomerRepository cr,TransactionRepository tr)
+	public AccountServiceImpl(AccountRepository ar,CustomerRepository cr,TransactionRepository tr, EmailService emailService)
 	{
 		this.ar = ar;
 		this.cr = cr;
 		this.tr = tr;
+		  this.emailService = emailService;
 	}
 	
 	//  Cutomer Register 
 
 	@Override
 	public void saveData(Customer c) {
-		
-		cr.save(c);
+
+	    Customer savedCustomer = cr.save(c);
+
+	    emailService.sendRegistrationEmail(savedCustomer.getEmail());
 	}
 
 
-
+	//// To Create Account 
+	
 	@Override
 	public void saveData(Account ac, Integer customer_id) {
 		
-		Customer cust = cr.findById(customer_id).get();
+		 Customer cust = cr.findById(customer_id).get();
+//		            .orElseThrow(() -> new RuntimeException("Customer Not Found"));
+
+		    Long accountNumber = generateAccountNumber();
+
+		    ac.setAccountNumber(accountNumber);
+
+		    ac.setCustomer(cust);
+
+		    ar.save(ac);
+	}
+	
+	// to generate account number automatically
+	@Override
+	public Long generateAccountNumber() {
 		
-		ac.setCustomer(cust);
-		
-		ar.save(ac);
+		Random random = new Random();
+
+	    Long accountNumber;
+
+	    do {
+	        accountNumber = 1000000000L + random.nextInt(900000000);
+	    }
+	    while (ar.existsByAccountNumber(accountNumber));
+
+	    return accountNumber;
 		
 	}
 
@@ -73,10 +104,11 @@ public class AccountServiceImpl implements AccountService ,CustomerService ,Tran
 	//Deposit Money
 
 	@Override
-	public void depositAmount(Long accountId, double amount) {
+	@Transactional
+	public void depositAmount(Long accountNumber, double amount) {
 		
 		// 1. Find account
-		Account acc = ar.findById(accountId).get();
+		Account acc = ar.findByAccountNumber(accountNumber);
 		
 		// 2. Get existing balance
 		
@@ -114,9 +146,10 @@ public class AccountServiceImpl implements AccountService ,CustomerService ,Tran
 	//Withdraw Money 
 
 	@Override
-	public void withdrawalAmount(Long accountId, double amount) {
+	@Transactional
+	public void withdrawalAmount(Long accountNumber, double amount) {
 		
-		Account acc = ar.findById(accountId).get();
+		Account acc = ar.findByAccountNumber(accountNumber);
 		
 		double oldBalance = acc.getBalance();
 		
@@ -195,6 +228,74 @@ public class AccountServiceImpl implements AccountService ,CustomerService ,Tran
 		
 		return totalAcc;
 	}
+
+	@Override
+	public List<Account> getAccountByCustomerId(Integer customerId) {
+		List<Account> acc =  ar.findByCustomer_Id(customerId);
+		return acc;
+	}
+
+	@Override
+	public Account getByAccNumber(long accountNumber) {
+		
+		Account acc = ar.findByAccountNumber(accountNumber);
+		return acc;
+	}
+
+	@Override
+	public Customer getByCustomerId(Integer customerId) {
+		Customer cust = cr.findById(customerId).get();
+		return cust;
+	}
+
+	@Override
+	public List<TransactionHistory> getTransactionHistoryByAccNo(Long accountNumber) {
+
+	    List<TransactionHistory> th =
+	        tr.findByAccount_AccountNumber(accountNumber);
+
+	    return th;
+	}
+
+	@Override
+	@Transactional
+	public void deleteByAccNo(long accountNumber) {
+		
+		ar.deleteByAccountNumber(accountNumber);
+		
+	}
+
+	
+
+	@Override
+	public Customer upadteByCustomerId(Integer customerId, Customer cust) {
+		
+		Customer existingCust = cr.findById(customerId).get();
+		existingCust.setFirstName(cust.getFirstName());
+		existingCust.setLastName(cust.getLastName());
+		existingCust.setAddress(cust.getAddress());
+		existingCust.setContact(cust.getContact());
+		existingCust.setDateOfBirth(cust.getDateOfBirth());
+		existingCust.setEmail(cust.getEmail());
+		existingCust.setGender(cust.getGender());
+		existingCust.setImage(cust.getImage());
+		return cr.save(existingCust);
+	}
+
+//	@Override
+//	public void updateByAccNo(long accountNumber ,Account acc,Customer c) {
+//		
+//		Customerr exct=cr.findB
+//		Account existingData = ar.findByAccountNumber(accountNumber);
+//		existingData.se
+//		existingData.setCustomer(get);
+//		
+//		
+//	}
+	
+	
+	
+
 
 	
 

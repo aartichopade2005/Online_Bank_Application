@@ -11,4 +11,6 @@ public interface TransactionService {
 	public void withdrawalAmount(Long accountId, double amount);
 	
 	public List<TransactionHistory>  getAlldata(Long accountId);
+	
+	public List<TransactionHistory>  getTransactionHistoryByAccNo(Long accountNumber);
 }
