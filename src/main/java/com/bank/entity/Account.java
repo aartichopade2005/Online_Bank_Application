@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -19,18 +20,28 @@ public class Account {
 	@Id 
 	@GeneratedValue(strategy = GenerationType.IDENTITY) 
 	private Long id;
-	private long accountNumber;
+	
+	@Column(unique = true)
+	private Long accountNumber;
+	
 	private String accountType;           //savings or current
 	private double balance;
 	
+	
+	
 	 
-    @ManyToOne(fetch = FetchType.LAZY) 
+ 
+
+
+	@ManyToOne(fetch = FetchType.LAZY) 
     @JoinColumn(name = "customer_id") 
 	private Customer customer;
     
     
     @OneToMany(mappedBy = "account", cascade = CascadeType.ALL) 
     private List<TransactionHistory> transactionHistory = new ArrayList<>();
+    
+  
 
 
 	public Long getId() {

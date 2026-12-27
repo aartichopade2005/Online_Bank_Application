@@ -20,7 +20,7 @@ public class TransactionHistory {
 	    private Long id; 
 	 
 	    @ManyToOne(fetch = FetchType.LAZY) 
-	    @JoinColumn(name = "account_id", nullable = false) 
+	    @JoinColumn(name = "account_number", nullable = false) 
 	    @JsonIgnore
 	    private Account account; 
 	 

@@ -19,4 +19,10 @@ public interface AdminService {
 	
 	
 	public Long totalAccount();
+	
+//	// Update Customer Status
+//	public void updateCustomerStatus(Integer customerId, String status);
+//
+//	// Update Account Status
+//	public void updateAccountStatus(Long accountNumber, String status);
 }

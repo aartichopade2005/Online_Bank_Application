@@ -2,7 +2,10 @@ package com.bank.controller;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -11,6 +14,7 @@ import com.bank.entity.Customer;
 import com.bank.entity.TransactionHistory;
 import com.bank.service.AdminService;
 
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/admin")
 public class AdminController {
@@ -70,5 +74,8 @@ public class AdminController {
 		
 		return totalAcc;
 	}
+	
+	
+
 
 }
